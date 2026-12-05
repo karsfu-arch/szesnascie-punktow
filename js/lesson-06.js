@@ -46,7 +46,7 @@ window.LESSONS.push({
         <p class="label">Krok po kroku</p>
         <p>Sztuki i ceny: 3 notesy i 2 długopisy dają 22 zł. To jest 3n + 2d = 22. Odpada A, bo tam notes i długopis są dodane po jednej sztuce.</p>
         <p>Notes jest droższy o 4 zł: n = d + 4. To samo zdanie inaczej zapisane: n − d = 4.</p>
-        <p>Pasują B i C. D ma liczby z treści zamienione miejscami. E miesza „o 4 zł więcej” z liczbą sztuk.</p>
+        <p>Pasują B i C. D ma liczby z treści zamienione miejscami. E zamienia różnicę cen („o 4 zł więcej”) na sumę cen.</p>
         <p>W takim zadaniu zaznaczasz dwie odpowiedzi. W kluczu próbki 1 punkt był za jedną poprawną, a 2 punkty za obie. Nie dopisuj odpowiedzi, której nie jesteś pewien.</p>
       </div>
     </article>
@@ -90,7 +90,7 @@ window.LESSONS.push({
         { id: "d", html: "2d + z = 14 oraz z + d = 2", correct: false },
         { id: "a", html: "2d + z = 14 oraz z = d + 2", correct: true }
       ],
-      explain: "<p>Sztuki i ceny: 2d + z = 14. Zeszyt droższy o 2 zł: z = d + 2. Równie dobrze drugie równanie: z − d = 2. Jedno sztuka długopisu w sumie zgubiłoby drugi długopis.</p>"
+      explain: "<p>Sztuki i ceny: 2d + z = 14. Zeszyt droższy o 2 zł: z = d + 2. Równie dobrze drugie równanie: z − d = 2. Jedna sztuka długopisu w sumie zgubiłaby drugi długopis.</p>"
     },
     {
       id: "q2",

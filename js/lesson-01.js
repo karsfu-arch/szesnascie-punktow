@@ -94,7 +94,7 @@ window.LESSONS.push({
         <p class="label">Krok po kroku</p>
         <p>72 = 36 · 2, a 36 jest kwadratem. √72 = √36 · √2 = 6√2.</p>
         <p>Odpowiedź: A.</p>
-        <p>Sprawdzenie przez kalkulator, jeśli chcesz: √72 to około 8,49. A: 6 · 1,41 ≈ 8,49. D: 2 · 2,45 ≈ 4,9, za mało. C jest dwa razy za duże, bo 36 nie zostało spierwiastkowane.</p>
+        <p>Sprawdzenie przez kalkulator, jeśli chcesz: √72 to około 8,49. A: 6 · 1,41 ≈ 8,49. D: 2 · 2,45 ≈ 4,9, za mało. C jest sześć razy za duże, bo 36 nie zostało spierwiastkowane.</p>
       </div>
     </article>
     <article class="example">

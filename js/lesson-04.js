@@ -32,7 +32,7 @@ window.LESSONS.push({
     <h3>Kiedy prosta maleje</h3>
     <p>f(x) = mx + b maleje, gdy liczba przy x jest ujemna. Rośnie, gdy jest dodatnia. Gdy jest zerem, prosta jest pozioma i nie jest malejąca.</p>
     <p class="formula">malejąca, gdy m &lt; 0</p>
-    <p>Wolny wyraz b przesuwa prostę w górę albo w dół. Nie on decyduje o malejącej.</p>
+    <p>Wolny wyraz b przesuwa prostą w górę albo w dół. Nie on decyduje o malejącej.</p>
     <p>Gdy przy x stoi wyrażenie, piszesz nierówność na to wyrażenie. f(x) = (2m − 6)x + 1 maleje, gdy 2m − 6 &lt; 0, czyli m &lt; 3.</p>
     <p class="mistake"><strong>Częsty błąd.</strong> Napisać m &gt; 0 przy pytaniu „kiedy maleje”. W dół idzie liczba ujemna przy x.</p>
     <h3>Funkcja wykładnicza, przez podstawienie</h3>
@@ -174,7 +174,7 @@ window.LESSONS.push({
     },
     {
       id: "q2",
-      prompt: "<p>Podaj miejsce zerowe funkcji g, czyli x, dla którego g(x) = 0.</p>",
+      prompt: "<p>Podaj miejsce zerowe funkcji g(x) = 2x − 6, czyli x, dla którego g(x) = 0.</p>",
       choices: [
         { id: "a", html: "x = 3", correct: true },
         { id: "b", html: "x = −3", correct: false },

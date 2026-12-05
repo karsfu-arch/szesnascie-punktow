@@ -130,7 +130,7 @@ window.LESSONS.push({
     },
     {
       id: "q3",
-      prompt: "<p>Kąt przy środku krawędzi podstawy, na podłodze. Który to kąt?</p>",
+      prompt: "<p>Kąt przy M, czyli przy środku krawędzi podstawy, między SM a odcinkiem MO do środka podstawy. Który to kąt?</p>",
       choices: [
         { id: "b", html: "kąt krawędzi bocznej do podstawy", correct: false },
         { id: "c", html: "kąt przy czubku", correct: false },

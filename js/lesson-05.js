@@ -75,7 +75,7 @@ window.LESSONS.push({
         <p>a<sub>5</sub> = a<sub>3</sub> · q<sup>2</sup>, więc 45 = 5 · q<sup>2</sup>, więc q<sup>2</sup> = 9. q = 3, bo iloraz jest dodatni.</p>
         <p>a<sub>4</sub> = 5 · 3 = 15.</p>
         <p>Odpowiedź: A.</p>
-        <p>C to samo q, bez domnożenia do a<sub>3</sub>. B to dodawanie, nie mnożenie.</p>
+        <p>C to samo q<sup>2</sup>, bez pomnożenia przez a<sub>3</sub>. B to dodawanie, nie mnożenie.</p>
       </div>
     </article>
     <article class="example">

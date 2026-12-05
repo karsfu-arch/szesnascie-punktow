@@ -55,6 +55,78 @@
     </tbody>
   </table></div>`;
 
+  const talesX = `<figure>
+    <svg class="figure" viewBox="0 0 440 330" role="img" aria-label="Dwie równoległe proste, AC na górze i BD na dole. Proste AB i CD przecinają się w punkcie S między nimi.">
+      <line class="edge" x1="60" y1="60" x2="400" y2="60" />
+      <line class="edge" x1="40" y1="285" x2="380" y2="285" />
+      <line class="edge" x1="160" y1="60" x2="310" y2="285" />
+      <line class="edge" x1="300" y1="60" x2="100" y2="285" />
+      <circle class="dot" cx="160" cy="60" r="4.5" />
+      <circle class="dot" cx="300" cy="60" r="4.5" />
+      <circle class="dot" cx="220" cy="150" r="4.5" />
+      <circle class="dot" cx="310" cy="285" r="4.5" />
+      <circle class="dot" cx="100" cy="285" r="4.5" />
+      <text x="146" y="46">A</text>
+      <text x="300" y="46">C</text>
+      <text x="234" y="156">S</text>
+      <text x="314" y="310">B</text>
+      <text x="86" y="310">D</text>
+      <text x="318" y="180">AC ∥ BD</text>
+    </svg>
+  </figure>`;
+
+  const katKrawedzi = `<figure>
+    <svg class="figure" viewBox="0 0 320 220" role="img" aria-label="Trójkąt S A O. S nad punktem O, A na podłodze w prawo. Kąt przy A, między krawędzią SA i odcinkiem AO do środka podstawy.">
+      <line class="floor" x1="24" y1="170" x2="296" y2="170" />
+      <line class="ghost" x1="90" y1="36" x2="90" y2="170" />
+      <line class="edge" x1="90" y1="36" x2="230" y2="170" />
+      <line class="mark" x1="150" y1="170" x2="214" y2="170" />
+      <circle class="dot" cx="90" cy="36" r="4.5" />
+      <circle class="dot" cx="90" cy="170" r="4.5" />
+      <circle class="dot" cx="230" cy="170" r="4.5" />
+      <text x="78" y="28">S</text>
+      <text x="74" y="196">O</text>
+      <text x="222" y="196">A</text>
+      <text x="124" y="156">kąt przy A</text>
+    </svg>
+  </figure>`;
+
+  const katSciany = `<figure>
+    <svg class="figure" viewBox="0 0 320 220" role="img" aria-label="Trójkąt S M O. S nad punktem O, M na podłodze w lewo. Kąt przy M, między SM i odcinkiem MO do środka podstawy.">
+      <line class="floor" x1="24" y1="170" x2="296" y2="170" />
+      <line class="ghost" x1="220" y1="36" x2="220" y2="170" />
+      <line class="edge" x1="220" y1="36" x2="70" y2="170" />
+      <line class="mark" x1="86" y1="170" x2="150" y2="170" />
+      <circle class="dot" cx="220" cy="36" r="4.5" />
+      <circle class="dot" cx="220" cy="170" r="4.5" />
+      <circle class="dot" cx="70" cy="170" r="4.5" />
+      <text x="208" y="28">S</text>
+      <text x="210" y="196">O</text>
+      <text x="58" y="196">M</text>
+      <text x="96" y="156">kąt przy M</text>
+    </svg>
+  </figure>`;
+
+  const katWScianie = `<figure>
+    <svg class="figure" viewBox="0 0 320 220" role="img" aria-label="Ściana boczna S A B. Kąt przy A, między krawędzią boczną SA a krawędzią podstawy AB.">
+      <line class="floor" x1="40" y1="180" x2="280" y2="180" />
+      <line class="edge" x1="160" y1="30" x2="40" y2="180" />
+      <line class="edge" x1="160" y1="30" x2="280" y2="180" />
+      <line class="mark" x1="56" y1="180" x2="120" y2="180" />
+      <circle class="dot" cx="160" cy="30" r="4.5" />
+      <circle class="dot" cx="40" cy="180" r="4.5" />
+      <circle class="dot" cx="280" cy="180" r="4.5" />
+      <text x="152" y="22">S</text>
+      <text x="30" y="204">A</text>
+      <text x="274" y="204">B</text>
+      <text x="62" y="166">kąt przy A</text>
+    </svg>
+  </figure>`;
+
+  byId[9].quiz.forEach((question) => {
+    if (question.id === "q3") question.figure = katSciany;
+  });
+
   byId[4].quiz.forEach((question) => {
     if (question.id === "q3" || question.id === "q4") question.figure = wykres;
   });
@@ -140,6 +212,24 @@
       choice("d", "12√2", false)
     ], "48 to 16 razy 3, więc zostaje 4 razy pierwiastek z 3."),
     fromQuiz(1, "q2", "Znów wyciągasz kwadrat, reszta zostaje pod pierwiastkiem.", "45 to 9 razy 5, więc zostaje 3 razy pierwiastek z 5."),
+    card("c10", "Pierwiastek to potęga z ułamkiem: √a to a do potęgi 1/2.", "√7 zapisany jako potęga to", [
+      choice("b", "7<sup>2</sup>", false),
+      choice("a", "7<sup>1/2</sup>", true),
+      choice("c", "7<sup>−2</sup>", false),
+      choice("d", "2<sup>7</sup>", false)
+    ], "Pierwiastek kwadratowy to potęga 1/2. Ten wzór jest na karcie."),
+    card("c11", "Inną podstawę zamieniasz na tę samą: 9 to 3 do kwadratu.", "9<sup>3</sup> zapisane jako potęga liczby 3 to", [
+      choice("b", "3<sup>5</sup>", false),
+      choice("c", "3<sup>9</sup>", false),
+      choice("a", "3<sup>6</sup>", true),
+      choice("d", "6<sup>3</sup>", false)
+    ], "9 to 3 do kwadratu, więc 9 do trzeciej to 3 do szóstej. Wykładniki 2 i 3 mnożysz."),
+    card("c12", "Wszystko na jedną podstawę, potem dodajesz i odejmujesz wykładniki.", "9<sup>2</sup> · √3 / √27 = ?", [
+      choice("b", "3<sup>4</sup>", false),
+      choice("c", "3<sup>5</sup>", false),
+      choice("d", "3<sup>2</sup>", false),
+      choice("a", "3<sup>3</sup>", true)
+    ], "9 do kwadratu to 3 do czwartej, √3 to 3 do 1/2, √27 to 3 do 3/2. 4 plus 1/2 minus 3/2 to 3."),
     card("c7", "Równanie z kreskami ma dwa wyniki: plus i minus.", "|x − 2| = 5. Która para?", [
       choice("b", "x = 7 oraz x = 3", false),
       choice("c", "tylko x = 7", false),
@@ -155,6 +245,18 @@
     ], "2 do piątej to 32, więc wynik to 5."),
     fromQuiz(1, "q5", "Znów szukasz wykładnika przy podstawie 2.", "2 do czwartej to 16, więc logarytm to 4."),
     fromQuiz(1, "q6", "Wynik logarytmu wędruje do wykładnika, podstawa zostaje.", "To zdanie 3 do drugiej równa się 9."),
+    card("c13", "Suma logarytmów o tej samej podstawie to logarytm iloczynu.", "log<sub>2</sub> 4 + log<sub>2</sub> 8 = ?", [
+      choice("b", "log<sub>2</sub> 12", false),
+      choice("a", "log<sub>2</sub> 32, czyli 5", true),
+      choice("c", "log<sub>4</sub> 32", false),
+      choice("d", "2 · log<sub>2</sub> 12", false)
+    ], "Dodawanie logarytmów to mnożenie liczb pod nimi: 4 razy 8 to 32. Podstawa zostaje 2."),
+    card("c14", "Liczba przed logarytmem wchodzi do potęgi liczby pod logarytmem.", "3 · log<sub>5</sub> 2 + log<sub>5</sub> 3 = ?", [
+      choice("b", "log<sub>5</sub> 18", false),
+      choice("c", "log<sub>5</sub> 9", false),
+      choice("a", "log<sub>5</sub> 24", true),
+      choice("d", "3 · log<sub>5</sub> 6", false)
+    ], "3 razy log 2 to log 2 do trzeciej, czyli log 8. Potem 8 razy 3 to 24."),
     card("c9", "Wracamy do kresek: znowu dwa miejsca.", "|x + 4| = 5. Która para?", [
       choice("b", "x = 1 oraz x = 9", false),
       choice("a", "x = 1 oraz x = −9", true),
@@ -202,13 +304,31 @@
       choice("d", "po 6 latach", false)
     ], "6 razy 3 do n równa się 54, więc 3 do n to 9 i n to 2."),
     fromQuiz(4, "q6", "Ten sam ruch: dzielisz przez start i szukasz potęgi.", "4 razy 3 do n równa się 36, więc n to 2."),
+    card("c6", "Wstawiasz liczbę do wykładnika, liczysz potęgę, dopiero potem dodajesz.", "T(t) = 3<sup>4 − t/2</sup> + 10. Ile to T(0)?", [
+      choice("b", "22", false),
+      choice("c", "81", false),
+      choice("a", "91", true),
+      choice("d", "13", false)
+    ], "Przy t = 0 wykładnik to 4. 3 do czwartej to 81, plus 10 daje 91."),
     card("c5", "Odbicie względem zera zmienia oba znaki.", "Gdzie przechodzi punkt (4, −1)?", [
       choice("b", "(−4, −1)", false),
       choice("c", "(4, 1)", false),
       choice("d", "(1, −4)", false),
       choice("a", "(−4, 1)", true)
     ], "Oba znaki na odwrót: minus 4 i plus 1."),
-    fromQuiz(4, "q7", "Punkt i środek okręgu zmieniają oba znaki, promień nie.", "Minus 3 i 4 przechodzi na 3 i minus 4, promień zostaje 6.")
+    fromQuiz(4, "q7", "Punkt i środek okręgu zmieniają oba znaki, promień nie.", "Minus 3 i 4 przechodzi na 3 i minus 4, promień zostaje 6."),
+    card("c7", "Z równania okręgu środek czytasz ze zmienionymi znakami, a po prawej stoi r do kwadratu.", "(x − 2)<sup>2</sup> + (y + 3)<sup>2</sup> = 16. Środek i promień?", [
+      choice("b", "środek (−2, 3), promień 4", false),
+      choice("c", "środek (2, −3), promień 16", false),
+      choice("a", "środek (2, −3), promień 4", true),
+      choice("d", "środek (2, 3), promień 8", false)
+    ], "x − 2 daje 2, a y + 3 daje −3. 16 to r do kwadratu, więc r to 4."),
+    card("c8", "Po odbiciu względem (0, 0) środek zmienia znaki, a prawa strona zostaje.", "Okrąg (x − 2)<sup>2</sup> + (y + 3)<sup>2</sup> = 16 odbijasz względem (0, 0). Nowe równanie?", [
+      choice("b", "(x + 2)<sup>2</sup> + (y − 3)<sup>2</sup> = 4", false),
+      choice("c", "(x − 2)<sup>2</sup> + (y + 3)<sup>2</sup> = 16", false),
+      choice("d", "(x + 3)<sup>2</sup> + (y − 2)<sup>2</sup> = 16", false),
+      choice("a", "(x + 2)<sup>2</sup> + (y − 3)<sup>2</sup> = 16", true)
+    ], "Nowy środek to (−2, 3), więc w nawiasach x + 2 i y − 3. Po prawej dalej 16.")
   ];
 
   byId[2].steps = [
@@ -251,6 +371,12 @@
     ], "x plus 3 to zero albo x minus 5 to zero."),
     fromQuiz(3, "q1", "Znów zerujesz każdy nawias osobno.", "x plus 2 to zero albo x minus 7 to zero."),
     fromQuiz(3, "q2", "Każdy czynnik, także samo x, daje osobne rozwiązanie.", "Wychodzi zero, minus 1 i 1, więc zera nie wyrzucasz."),
+    card("c3", "Nawias z 2x też daje rozwiązanie, tylko wychodzi ułamek.", "x(x + 3)(2x − 1) = 0. Rozwiązania?", [
+      choice("b", "trzy: 0, 3 i −1/2", false),
+      choice("a", "trzy: 0, −3 i 1/2", true),
+      choice("c", "dwa: −3 i 1/2", false),
+      choice("d", "trzy: 0, −3 i 2", false)
+    ], "2x − 1 = 0 daje 2x = 1, czyli x = 1/2. Samo x daje 0, a x + 3 daje −3."),
     card("c2", "Delta poniżej zera znaczy, że rozwiązań nie ma.", "x<sup>2</sup> + 2x + 5 = 0. Co z deltą?", [
       choice("b", "Δ = 4, dwa rozwiązania", false),
       choice("c", "Δ = 0, jedno rozwiązanie", false),
@@ -259,6 +385,12 @@
     ], "4 minus 20 to minus 16, rozwiązań nie ma."),
     fromQuiz(3, "q3", "Delta to b kwadrat minus 4ac, potem liczysz dwa x.", "Delta to 1, x wychodzi 3 i 2."),
     fromQuiz(3, "q4", "Delta zero to jedno rozwiązanie, nie brak.", "16 minus 16 to zero, x to minus 2."),
+    card("c4", "Gdy przed x kwadrat stoi 2, dzielisz przez 2a, czyli przez 4.", "2x<sup>2</sup> + 5x − 3 = 0. Rozwiązania?", [
+      choice("b", "x = 1 oraz x = −6", false),
+      choice("c", "x = 3 oraz x = −1/2", false),
+      choice("a", "x = 1/2 oraz x = −3", true),
+      choice("d", "brak rozwiązań", false)
+    ], "Delta to 25 plus 24, czyli 49, pierwiastek 7. Minus 5 plus 7 przez 4 to 1/2, minus 5 minus 7 przez 4 to −3."),
     again(2, "q2", "Powrót: plus i minus w nawiasach to różnica kwadratów.", "25x kwadrat minus 1, bez środka.")
   ];
 
@@ -289,6 +421,12 @@
       choice("d", "15", false)
     ], "Drugi wyraz to 8, trzeci to 11."),
     fromQuiz(5, "q1", "Schodzisz po jednym kroku, aż do czwartego wyrazu.", "Od 6 schodzisz trzy razy: 4, 2, 0."),
+    card("c3", "Gdy w przepisie stoi n, wstawiasz numer wyrazu, od którego liczysz.", "a<sub>1</sub> = 2, a<sub>n+1</sub> = a<sub>n</sub> + 2n. Ile to a<sub>3</sub>?", [
+      choice("b", "6", false),
+      choice("c", "10", false),
+      choice("d", "12", false),
+      choice("a", "8", true)
+    ], "Drugi wyraz to 2 + 2 · 1 = 4. Trzeci to 4 + 2 · 2 = 8. Za n wstawiasz najpierw 1, potem 2."),
     card("c2", "Dwa kroki to q do kwadratu, q dodatnie.", "q &gt; 0, a<sub>2</sub> = 2, a<sub>4</sub> = 18. Ile to a<sub>3</sub>?", [
       choice("b", "9", false),
       choice("a", "6", true),
@@ -308,6 +446,18 @@
       choice("d", "8", false)
     ], "2 przez 6 równa się 5 przez x, więc x to 15.", tales),
     fromQuiz(8, "q1", "Krótszy do całego po jednej stronie, tak samo po drugiej.", "3 przez 9 równa się 4 przez x, więc x to 12."),
+    card("c4", "Odcinki równoległe są w tej samej proporcji co odcinki od wierzchołka.", "|AB| = 2, |AC| = 6, |CE| = 9. Ile wynosi |BD|?", [
+      choice("b", "4,5", false),
+      choice("c", "6", false),
+      choice("a", "3", true),
+      choice("d", "27", false)
+    ], "|BD| przez |CE| równa się |AB| przez |AC|, czyli |BD| przez 9 to 2 przez 6, więc |BD| = 3. Bierzesz odcinki od A, nie kawałek BC.", tales),
+    card("c5", "Gdy proste krzyżują się między równoległymi, proporcja jest ta sama.", "AC ∥ BD, proste przecinają się w S. |SA| = 4, |SB| = 6, |BD| = 9. Ile wynosi |AC|?", [
+      choice("b", "13,5", false),
+      choice("a", "6", true),
+      choice("c", "3", false),
+      choice("d", "8", false)
+    ], "|AC| przez |BD| równa się |SA| przez |SB|, czyli |AC| przez 9 to 4 przez 6, więc |AC| = 6.", talesX),
     card("c2", "Kwadraty się zgadzają: kąt prosty.", "Boki 6, 8 i 10. Jaki trójkąt?", [
       choice("b", "ostrokątny", false),
       choice("a", "prostokątny", true),
@@ -334,14 +484,20 @@
     ], "2 razy 2 razy 2 to 8, a 3 razy 8 to 24."),
     fromQuiz(9, "q1", "Znów trzy razy skala, nie jedna.", "2 do trzeciej to 8, 5 razy 8 to 40."),
     fromQuiz(9, "q2", "Skala mniejsza niż 1 też idzie do trzeciej potęgi.", "1 trzecia do trzeciej to 1 dwudziesta siódma, 54 przez 27 to 2."),
-    card("c2", "Kąt krawędzi leży przy rogu podstawy.", "Kąt przy rogu podstawy, między krawędzią boczną a podstawą, to", [
+    card("c2", "Kąt krawędzi leży przy rogu podstawy, a drugie ramię idzie po podłodze do środka podstawy O.", "Kąt przy rogu A, między krawędzią boczną SA a odcinkiem AO do środka podstawy, to", [
       choice("b", "kąt ściany bocznej do podstawy", false),
       choice("c", "kąt przy czubku", false),
       choice("d", "kąt dwóch ścian bocznych", false),
       choice("a", "kąt krawędzi bocznej do podstawy", true)
-    ], "Róg podstawy to krawędź, środek boku to ściana."),
+    ], "Róg podstawy i odcinek do środka podstawy to kąt krawędzi. Środek boku to kąt ściany.", katKrawedzi),
     fromQuiz(9, "q3", "Środek krawędzi podstawy, kąt na podłodze, to kąt ściany.", "To kąt ściany bocznej do podstawy, nie kąt krawędzi."),
     fromQuiz(9, "q4", "Kąt przy czubku nie jest nachyleniem ściany do podstawy.", "Nachylenie ściany leży przy podstawie, przy środku krawędzi."),
+    card("c4", "Sam róg podstawy nie wystarczy. Liczy się, gdzie idzie drugie ramię.", "Kąt przy rogu A, między krawędzią boczną SA a krawędzią podstawy AB. Który to kąt?", [
+      choice("b", "kąt krawędzi bocznej do podstawy", false),
+      choice("c", "kąt ściany bocznej do podstawy", false),
+      choice("a", "kąt w ścianie bocznej, żaden z tych dwóch", true),
+      choice("d", "kąt prosty", false)
+    ], "Ramię AB idzie po brzegu podstawy, a nie do jej środka. Ten kąt leży w ścianie bocznej SAB.", katWScianie),
     card("c3", "Potęga trzecia to liczba trzy razy przez siebie.", "2<sup>3</sup> = ?", [
       choice("b", "6", false),
       choice("c", "9", false),
@@ -371,7 +527,7 @@
       blank("r", "różnica", ["-10", "−10"], "Wpisałeś {got}, a różnica to −10, bo rata jest niższa. Samo 10 bez minusa odwraca spadek."),
       blank("a", "pierwsza rata", ["185"], "Wpisałeś {got}, a z 4 · (2 · pierwsza − 70) = 1200 wychodzi 185. 150 to 1200 przez 8, czyli rata bez spadku.")
     ],
-    "Osiem przez 2, razy dwie pierwsze raty minus 70, równa się 1200.",
+    "8 / 2 · (2 · pierwsza rata − 70) = 1200, czyli 4 · (2 · pierwsza rata − 70) = 1200.",
     "Słuchawki za 900 zł w 6 ratach, spadek o 10 zł, dają pierwszą ratę 175 zł."
   ));
 
@@ -429,6 +585,11 @@
     "1:q-q5": ["Znowu szukasz wykładnika, nie iloczynu.", "Logarytm przy 2 z 4 to 2, bo 2 do drugiej to 4."],
     "1:q-q6": ["Wynik logarytmu staje się wykładnikiem, podstawa zostaje.", "Logarytm przy 5 z 25 równy 2 znaczy 5 do drugiej równa się 25."],
     "1:c9": ["Środek to 5 albo −5, stąd dwa x.", "|x + 3| = 2 daje x = −1 albo x = −5."],
+    "1:c10": ["Pierwiastek kwadratowy to potęga 1/2. Na karcie wzorów jest to zapisane ogólnie.", "√5 to 5 do 1/2, a √125 to 5 do 3/2, bo 125 to 5 do trzeciej."],
+    "1:c11": ["Gdy podstawy są różne, zamieniasz je na jedną. 9 to 3², 25 to 5², 8 to 2³.", "25 do trzeciej to (5²)³, czyli 5 do szóstej."],
+    "1:c12": ["Najpierw każda liczba jako potęga tej samej podstawy, potem dodajesz i odejmujesz wykładniki.", "4² · √2 / √8: 4² to 2⁴, √2 to 2 do 1/2, √8 to 2 do 3/2. Wychodzi 2³."],
+    "1:c13": ["Logarytm iloczynu to suma logarytmów, więc suma logarytmów to logarytm iloczynu.", "log₃ 3 + log₃ 9 to log₃ 27, czyli 3."],
+    "1:c14": ["Najpierw liczba przed logarytmem idzie do wykładnika, potem mnożysz liczby pod logarytmami.", "2 · log₃ 2 + log₃ 6 to log₃ 4 + log₃ 6, czyli log₃ 24."],
     "7:q-q1": ["Ze zwracaniem mnożysz wielkość zbioru przez siebie.", "Zbiór 1, 2, 3 dwa razy to 9 par."],
     "7:q-q2": ["Wypisujesz pary o tej sumie i dzielisz przez wszystkie.", "Suma 3 ze zbioru 1, 2 to dwie pary na cztery."],
     "7:q-q3": ["Równe liczby leżą na przekątnej, po jednej na element.", "Zbiór 1, 2, 3 ma trzy takie pary, czyli 3 przez 9."],
@@ -446,6 +607,9 @@
     "4:q-q6": ["Ten sam ruch na innych liczbach.", "Start 2, razy 3, po 2 krokach jest 18."],
     "4:c5": ["Odbicie przez zero zmienia oba znaki.", "Punkt (2, 3) przechodzi na (−2, −3)."],
     "4:q-q7": ["Punkt i środek zmieniają znaki, promień zostaje.", "Punkt (1, −2) przechodzi na (−1, 2), promień 6 zostaje 6."],
+    "4:c6": ["Wzór z wykładnikiem liczysz od środka: najpierw wykładnik, potem potęga, na końcu dodawanie.", "Dla t = 2 wykładnik to 4 − 1 = 3, więc T(2) = 27 + 10 = 37."],
+    "4:c7": ["Okrąg (x − a)² + (y − b)² = r² ma środek (a, b) i promień r. Wzór jest na karcie.", "(x + 1)² + (y − 5)² = 9 to środek (−1, 5) i promień 3."],
+    "4:c8": ["Odbijasz sam środek, a prawa strona równania się nie zmienia.", "Okrąg (x − 5)² + (y + 1)² = 9 po odbiciu to (x + 5)² + (y − 1)² = 9."],
     "2:c1": ["Kwadrat sumy ma podwójny środek.", "(x + 2) do kwadratu to x kwadrat plus 4x plus 4."],
     "2:q-q1": ["Ten sam wzór, gdy w nawiasie jest pierwiastek.", "(3 + √2) do kwadratu to 9 + 6√2 + 2, czyli 11 + 6√2."],
     "2:c2": ["Minus w nawiasie zostaje przy środku.", "(3x − 1) do kwadratu to 9x kwadrat minus 6x plus 1."],
@@ -457,6 +621,8 @@
     "3:c1": ["Iloczyn jest zerem, gdy któryś nawias jest zerem.", "(x + 1)(x − 4) = 0 daje x = −1 albo x = 4."],
     "3:q-q1": ["Każdy nawias zerujesz osobno.", "(x − 2)(x + 6) = 0 daje x = 2 albo x = −6."],
     "3:q-q2": ["Samo x też jest czynnikiem i daje zero.", "x(x − 3) = 0 daje x = 0 albo x = 3."],
+    "3:c3": ["Nawias z liczbą przy x zerujesz jak równanie: najpierw przenosisz, potem dzielisz.", "3x + 6 = 0 daje 3x = −6, czyli x = −2."],
+    "3:c4": ["Przy a różnym od 1 w mianowniku stoi 2a.", "2x² − 3x − 2 = 0: delta 9 + 16 = 25, x to (3 + 5) / 4 = 2 albo (3 − 5) / 4 = −1/2."],
     "3:c2": ["Delta poniżej zera znaczy brak x.", "x kwadrat plus x plus 1 ma deltę 1 − 4 = −3, więc nic."],
     "3:q-q3": ["Delta to b kwadrat minus 4ac, potem dwa x.", "x kwadrat minus 3x plus 2 = 0 ma deltę 1, a x to 2 i 1."],
     "3:q-q4": ["Delta zero to jedno x, nie brak.", "x kwadrat minus 2x plus 1 = 0 ma deltę 0 i x = 1."],
@@ -469,12 +635,15 @@
     "6:again-3-q1": ["Iloczyn równy zero rozbijasz na czynniki.", "(x − 1)(x + 8) = 0 daje x = 1 albo x = −8."],
     "5:c1": ["Liczysz kolejny wyraz z poprzedniego, bez skakania.", "Start 2, plus 4: drugi wyraz 6, trzeci 10."],
     "5:q-q1": ["Tyle kroków, o ile wyraz jest dalej od pierwszego.", "Start 5, minus 1: czwarty wyraz to 2."],
+    "5:c3": ["Przy każdym kroku za n wstawiasz numer wyrazu, od którego liczysz.", "a1 = 4 i przepis a(n+1) = a(n) + 3n + 1 dają 4, 8, 15."],
     "5:c2": ["Dwa kroki to q do kwadratu, q dodatnie.", "a2 = 4 i a4 = 36 dają q = 3, a a3 = 12."],
     "5:q-q2": ["Środkowy wyraz to iloczyn sąsiada i q.", "a2 = 5 i a4 = 20 dają q = 2, a a3 = 10."],
     "5:q-q3": ["Suma to liczba rat przez 2, razy pierwsza plus ostatnia.", "Cztery raty, spadek o 10 zł, suma 100: pierwsza rata to 40 zł."],
     "5:again-1-q1": ["Przy tej samej podstawie wykładniki najpierw dodajesz.", "5 do drugiej razy 5 do trzeciej przez 5 do czwartej to 5."],
     "8:c1": ["Odcinki od wierzchołka są w tej samej proporcji.", "|AB| = 4, |AC| = 6 i |AD| = 6 dają |AE| = 9."],
     "8:q-q1": ["Krótszy do całego po jednej stronie, tak samo po drugiej.", "|AB| = 3, |AC| = 6 i |AD| = 5 dają |AE| = 10."],
+    "8:c4": ["Przy odcinkach równoległych porównujesz je z odcinkami liczonymi od wierzchołka.", "|AB| = 3, |AC| = 9 i |CE| = 12 dają |BD| = 4."],
+    "8:c5": ["Gdy S leży między równoległymi, bierzesz odcinki od S po obu stronach.", "|SA| = 6, |SB| = 8 i |BD| = 12 dają |AC| = 9."],
     "8:c2": ["Równe kwadraty znaczą kąt prosty.", "Boki 5, 12 i 13: 25 + 144 = 169."],
     "8:q-q2": ["Suma kwadratów krótszych większa od największego: kąt ostry.", "Boki 6, 6 i 6: 36 + 36 jest większe od 36."],
     "8:c3": ["Kwadrat najdłuższego większy: kąt rozwarty.", "Boki 2, 3 i 4: 4 + 9 = 13, a 16 jest większe."],
@@ -483,7 +652,8 @@
     "9:c1": ["Przy objętości skalę mnożysz trzy razy.", "Objętość 4 i skala 2 dają 4 · 8 = 32."],
     "9:q-q1": ["Znowu sześcian skali, nie sama skala.", "Objętość 2 i skala 3 dają 2 · 27 = 54."],
     "9:q-q2": ["Skala mniejsza niż 1 też idzie do trzeciej potęgi.", "Objętość 16 i skala 1/2 dają 16 · 1/8 = 2."],
-    "9:c2": ["Kąt krawędzi leży przy rogu podstawy.", "Środek boku to już kąt ściany, nie krawędzi."],
+    "9:c2": ["Kąt krawędzi leży przy rogu podstawy, między krawędzią a jej cieniem na podłodze, czyli odcinkiem do środka podstawy.", "Środek boku to już kąt ściany, nie krawędzi."],
+    "9:c4": ["Kąt nachylenia zawsze ma jedno ramię na podłodze, skierowane do środka podstawy.", "Kąt SAB i kąt SBA leżą w ścianie bocznej. Na rysunkach z egzaminu to częsta pułapka."],
     "9:q-q3": ["Środek krawędzi na podłodze to kąt ściany.", "Róg podstawy zostałby kątem krawędzi."],
     "9:q-q4": ["Kąt przy czubku nie leży na podstawie.", "Nachylenie ściany jest przy środku krawędzi podstawy."],
     "9:c3": ["Potęga trzecia to trzy mnożenia.", "3 do trzeciej to 27, nie 9."]
