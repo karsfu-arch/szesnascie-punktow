@@ -23,6 +23,12 @@ window.LESSONS.push({
       <li>a<sub>3</sub> = 8 + 5 = 13.</li>
     </ul>
     <p>Trzeci wyraz to 13. Na egzaminie zwykle pytają o drugi albo trzeci. Nie licz dwudziestego, jeśli pytają o trzeci.</p>
+    <p>Czasem w przepisie stoi samo n, na przykład a<sub>1</sub> = 1 oraz a<sub>n+1</sub> = a<sub>n</sub> + n. Za n wstawiasz numer wyrazu, od którego liczysz:</p>
+    <ul class="cases">
+      <li>a<sub>2</sub> = a<sub>1</sub> + 1 = 1 + 1 = 2,</li>
+      <li>a<sub>3</sub> = a<sub>2</sub> + 2 = 2 + 2 = 4,</li>
+      <li>a<sub>4</sub> = a<sub>3</sub> + 3 = 4 + 3 = 7.</li>
+    </ul>
     <h3>Ciąg geometryczny</h3>
     <p>Każdy wyraz powstaje z poprzedniego przez mnożenie przez tę samą liczbę. Ta liczba to iloraz q.</p>
     <p>a<sub>1</sub> = 2, q = 3: lista to 2, 6, 18, 54, …</p>

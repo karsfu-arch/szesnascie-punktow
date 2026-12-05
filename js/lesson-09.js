@@ -67,6 +67,7 @@ window.LESSONS.push({
       <li><strong>Ściana z podstawą:</strong> kąt przy środku krawędzi podstawy, w trójkącie od czubka do środka boku i do środka podłogi.</li>
     </ul>
     <p class="mistake"><strong>Częsty zły wybór.</strong> Kąt przy czubku S, w ścianie bocznej, nie jest żadnym z tych dwóch.</p>
+    <p class="mistake"><strong>Druga pułapka.</strong> Kąt przy rogu A między krawędzią boczną SA a krawędzią podstawy AB też leży przy rogu, ale w ścianie bocznej. To nie jest kąt nachylenia krawędzi do podstawy. Kąt nachylenia zawsze ma drugie ramię na podłodze, skierowane do środka podstawy O.</p>
   `,
   examplesHtml: `
     <article class="example">

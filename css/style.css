@@ -756,42 +756,6 @@ figcaption {
   .wrap { width: min(var(--max), calc(100% - 1.4rem)); }
 }
 
-@media (max-width: 480px) {
-  .top {
-    gap: 0.6rem;
-    padding-left: 0.85rem;
-    padding-right: 0.85rem;
-  }
-  .brand { gap: 0.55rem; }
-  .brand > span:last-child { min-width: 0; }
-  .brand-mark {
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 10px;
-    font-size: 1rem;
-  }
-  .brand-title { font-size: 1rem; }
-  #progress-label { font-size: 0.82rem; }
-  .meter { width: 4.2rem; }
-  .run-bar {
-    flex-wrap: wrap;
-    gap: 0.4rem 0.8rem;
-  }
-  .run-bar > a { display: none; }
-  .run-place {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .speak { flex: 0 0 auto; }
-  .table-wrap { max-width: 100%; }
-  .step-card { overflow-wrap: break-word; }
-  .pairs th,
-  .pairs td {
-    padding: 0.3rem 0.2rem;
-    font-size: 0.88rem;
-  }
-}
-
 @media (min-width: 800px) {
   .pair { grid-template-columns: 1fr 1fr; }
   .split {
@@ -914,6 +878,26 @@ figcaption {
   color: var(--muted);
 }
 
+.run-bar .back-link,
+.run-bar .skip-link {
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.theory .block { margin: 0 0 1rem; }
+
+.theory .block-head h1 { font-size: clamp(1.6rem, 6vw, 2rem); }
+
+.theory-examples h2 { margin-bottom: 0.2rem; }
+
+.theory .figure {
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.theory-go { margin-top: 1.2rem; }
+
 .say {
   margin: 0 0 0.85rem;
   font-size: 1.45rem;
@@ -1034,4 +1018,41 @@ figcaption {
   .top, .speak, .voice-note, .actions, .retry, .done-row, .pager, .step-actions { display: none !important; }
   body { background: white; }
   .block, .lesson-link, .steps li { box-shadow: none; }
+}
+
+@media (max-width: 480px) {
+  .top {
+    gap: 0.6rem;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+  .brand { gap: 0.55rem; }
+  .brand > span:last-child { min-width: 0; }
+  .brand-mark {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  .brand-title { font-size: 1rem; }
+  #progress-label { font-size: 0.82rem; }
+  .meter { width: 4.2rem; }
+  .run-bar {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+  }
+  .run-bar > a.home-link { display: none; }
+  .theory .block { padding: 1rem 0.9rem 1.15rem; }
+  .run-place {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .speak { flex: 0 0 auto; }
+  .table-wrap { max-width: 100%; }
+  .step-card { overflow-wrap: break-word; }
+  .pairs th,
+  .pairs td {
+    padding: 0.3rem 0.2rem;
+    font-size: 0.88rem;
+  }
 }

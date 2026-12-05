@@ -43,6 +43,11 @@ window.LESSONS.push({
       <li>48 = 16 · 3, więc √48 = 4√3.</li>
     </ul>
     <p>Kwadraty, które warto znać od ręki: 4, 9, 16, 25, 36, 49, 64, 81, 100. Czyli 2<sup>2</sup>, 3<sup>2</sup>, 4<sup>2</sup>, 5<sup>2</sup>, 6<sup>2</sup>, 7<sup>2</sup>, 8<sup>2</sup>, 9<sup>2</sup>, 10<sup>2</sup>.</p>
+    <h3>Pierwiastek jako potęga</h3>
+    <p>Pierwiastek kwadratowy to potęga 1/2: √a = a<sup>1/2</sup>. Pierwiastek z sześcianu to potęga 3/2: √(a<sup>3</sup>) = a<sup>3/2</sup>. Ten wzór jest na karcie.</p>
+    <p>Gdy w zadaniu są potęgi i pierwiastki naraz, zamień wszystko na potęgi jednej podstawy. 9 = 3<sup>2</sup>, a 27 = 3<sup>3</sup>.</p>
+    <p class="formula">9<sup>2</sup> · √3 / √27 = 3<sup>4</sup> · 3<sup>1/2</sup> / 3<sup>3/2</sup> = 3<sup>3</sup></p>
+    <p>Bo 4 + 1/2 − 3/2 = 3. Taki typ był w arkuszu przykładowym jako pierwsze zadanie.</p>
     <h3>Wartość bezwzględna</h3>
     <p>|5| = 5 i |−5| = 5. Kreski wyrzucają znak. Zostaje odległość od zera.</p>
     <p>|x + 4| = 5 czyta się tak: liczba x + 4 leży 5 kroków od zera. Są dwa takie miejsca.</p>
@@ -62,6 +67,8 @@ window.LESSONS.push({
       <li>logarytm ilorazu to różnica: log (x / y) = log x − log y,</li>
       <li>logarytm potęgi to wykładnik razy logarytm: log (x<sup>n</sup>) = n · log x.</li>
     </ul>
+    <p>Przykład: log<sub>2</sub> 4 + log<sub>2</sub> 8 = log<sub>2</sub> (4 · 8) = log<sub>2</sub> 32 = 5.</p>
+    <p>Liczba przed logarytmem wchodzi do potęgi: 3 · log<sub>5</sub> 2 = log<sub>5</sub> 2<sup>3</sup> = log<sub>5</sub> 8. Potem 3 · log<sub>5</sub> 2 + log<sub>5</sub> 3 = log<sub>5</sub> (8 · 3) = log<sub>5</sub> 24.</p>
     <p class="mistake"><strong>Częsty błąd.</strong> Zobaczyć log<sub>2</sub> 8 i policzyć 2<sup>8</sup>. To nie to. Logarytm pyta „jaki wykładnik”. Potęga ten wykładnik już ma.</p>
   `,
   examplesHtml: `

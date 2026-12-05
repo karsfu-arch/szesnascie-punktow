@@ -47,6 +47,10 @@ window.LESSONS.push({
     <p class="formula"><span class="frac"><span>|AB|</span><span>|BC|</span></span> = <span class="frac"><span>|AD|</span><span>|DE|</span></span></p>
     <p>Zasada jest jedna: odpowiadające sobie odcinki dzielisz przez siebie i dostajesz to samo.</p>
     <p>Liczby z rysunku wstawiasz do proporcji i rozwiązujesz jak zwykłe równanie. 4/6 = 6/x oznacza 4x = 36, czyli x = 9.</p>
+    <p>Odcinki równoległe też są w tej proporcji, ale tylko z odcinkami liczonymi od wierzchołka:</p>
+    <p class="formula"><span class="frac"><span>|BD|</span><span>|CE|</span></span> = <span class="frac"><span>|AB|</span><span>|AC|</span></span></p>
+    <p>|AB| = 2, |AC| = 6 i |CE| = 9 dają |BD| = 9 · 2/6 = 3. Kawałka |BC| tu nie bierzesz.</p>
+    <p>Proste mogą też krzyżować się w punkcie S między dwiema równoległymi, jak litera X. A i C leżą na jednej równoległej, B i D na drugiej. Wtedy |AC| / |BD| = |SA| / |SB|. Na karcie wzorów twierdzenie Talesa ma oba te rysunki.</p>
     <p class="mistake"><strong>Częsty błąd.</strong> Pomieszanie „kawałka do wierzchołka” z „całością do wierzchołka” w jednej proporcji. Krótszy z dłuższym na jednej prostej idzie w parze z krótszym i dłuższym na drugiej.</p>
     <h3>Typ trójkąta po bokach</h3>
     <p>Najdłuższy bok leży naprzeciw największego kąta. To zdanie jest w podstawie i warto je napisać w rozwiązaniu.</p>

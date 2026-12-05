@@ -39,10 +39,14 @@ window.LESSONS.push({
     <p>f(x) = a<sup>x</sup>. Podstawiasz liczbę i liczysz potęgę. W próbce ten typ, w treści praktycznej, był za 1 punkt. Da się go ruszyć logarytmem z lekcji o liczbach albo samym podstawieniem, gdy potęgę znasz.</p>
     <p>Startujesz od 5. Co godzinę ilość się podwaja. Po 3 godzinach: 5 · 2<sup>3</sup> = 5 · 8 = 40.</p>
     <p>Pytanie odwrotne: po ilu godzinach jest 40. 5 · 2<sup>n</sup> = 40. Dzielisz przez 5. 2<sup>n</sup> = 8. n = 3, bo 2<sup>3</sup> = 8. To samo zdanie co log<sub>2</sub> 8 = 3.</p>
+    <p>Gdy w wykładniku stoi wyrażenie z literą, liczysz od środka: najpierw wykładnik, potem potęgę, na końcu resztę. T(t) = 3<sup>4 − t/2</sup> + 10. Dla t = 0 wykładnik to 4, więc T(0) = 81 + 10 = 91. Dla t = 2 wykładnik to 3, więc T(2) = 27 + 10 = 37.</p>
     <h3>Odbicie punktu względem zera</h3>
     <p>To już geometria analityczna, jeden krótki typ. W próbce był za 1 punkt. Odbicie punktu (a, b) względem (0, 0) to (−a, −b). Oba znaki się zmieniają.</p>
     <p class="formula">(a, b) → (−a, −b)</p>
     <p>Środek okręgu zmienia znaki tak samo. Promień zostaje. Równanie prostej zostaje na później. W próbce cały dział geometrii analitycznej był za 4 punkty, a samo równanie prostej za 3.</p>
+    <p>Okrąg bywa podany równaniem. (x − a)<sup>2</sup> + (y − b)<sup>2</sup> = r<sup>2</sup> ma środek (a, b) i promień r. Znak w nawiasie jest odwrotny niż we współrzędnej, a po prawej stoi r do kwadratu.</p>
+    <p class="formula">(x − 2)<sup>2</sup> + (y + 3)<sup>2</sup> = 16 &nbsp;→&nbsp; środek (2, −3), r = 4</p>
+    <p>Po odbiciu względem (0, 0) środek to (−2, 3), więc równanie to (x + 2)<sup>2</sup> + (y − 3)<sup>2</sup> = 16. Prawa strona się nie zmienia.</p>
   `,
   examplesHtml: `
     <article class="example">

@@ -14,7 +14,9 @@
   const run = {};
   const player = new Audio();
   let speakingButton = null;
+  let speakingKind = null;
   let advanceTimer = null;
+  const ROUTE = /^#\/lekcja\/(\d+)(\/od-zera)?$/;
 
   function loadDone() {
     try {
@@ -38,7 +40,8 @@
   }
 
   function voiceNote(button, text) {
-    const note = button.closest(".step-card, .block") && button.closest(".step-card, .block").querySelector("[data-voice-note]");
+    const holder = button.closest(".step-card, .block");
+    const note = (holder && holder.querySelector("[data-voice-note]")) || app.querySelector("[data-voice-note]");
     if (!note) return;
     note.hidden = false;
     note.textContent = text;
@@ -58,6 +61,7 @@
     player.load();
     resetSpeakButton(speakingButton);
     speakingButton = null;
+    speakingKind = null;
   }
 
   function speak(lesson, kind, button) {
@@ -69,6 +73,7 @@
     const note = button.closest(".step-card") && button.closest(".step-card").querySelector("[data-voice-note]");
     if (note) note.hidden = true;
     speakingButton = button;
+    speakingKind = kind;
     button.textContent = "Stop";
     button.setAttribute("aria-pressed", "true");
     player.src = audioSrc(lesson, kind);
@@ -148,11 +153,11 @@
     const rows = lessons
       .map((lesson) => {
         const finished = done.indexOf(lesson.id) !== -1;
-        return `<a class="course-link${finished ? " is-done" : ""}" href="#/lekcja/${lesson.id}">${escapeHtml(lesson.title)}</a>`;
+        return `<a class="course-link${finished ? " is-done" : ""}" href="#/lekcja/${lesson.id}/od-zera">${escapeHtml(lesson.title)}</a>`;
       })
       .join("");
     const start = first
-      ? `<a class="btn" href="#/lekcja/${first.id}">${escapeHtml(first.title)}</a>`
+      ? `<a class="btn" href="#/lekcja/${first.id}/od-zera">${escapeHtml(first.title)}</a>`
       : "";
     return `<div class="wrap">
       <section class="hero" id="cel">
@@ -230,7 +235,7 @@
   function doneHtml(lesson) {
     const next = laterLesson(lesson);
     const nextLink = next
-      ? `<a class="btn" href="#/lekcja/${next.id}">${escapeHtml(next.title)}</a>`
+      ? `<a class="btn" href="#/lekcja/${next.id}/od-zera">${escapeHtml(next.title)}</a>`
       : `<a class="btn" href="#/">Kurs</a>`;
     return `<article class="step-card"><p class="say">Koniec lekcji.</p><div class="actions">${nextLink}</div></article>`;
   }
@@ -246,7 +251,7 @@
     const place = path.length ? Math.min(state.i + 1, path.length) + " z " + path.length : "";
     return `<div class="wrap course-run">
       <div class="run-bar">
-        <a href="#/">Szesnaście punktów</a>
+        <a class="back-link" href="#/lekcja/${lesson.id}/od-zera">← Od zera</a>
         <p class="run-place">${escapeHtml(lesson.title)}${place ? " · " + place : ""}</p>
         <button type="button" class="speak" data-audio="why">Posłuchaj</button>
       </div>
@@ -255,15 +260,46 @@
     </div>`;
   }
 
+  function theoryHtml(lesson) {
+    const examples = lesson.examplesHtml
+      ? `<section class="block theory-examples">
+          <h2>Przykłady krok po kroku</h2>
+          ${lesson.examplesHtml}
+        </section>`
+      : "";
+    return `<div class="wrap course-run theory">
+      <div class="run-bar">
+        <a class="home-link" href="#/">Szesnaście punktów</a>
+        <p class="run-place">Lekcja ${lesson.id} · ${escapeHtml(lesson.title)}</p>
+        <a class="skip-link" href="#/lekcja/${lesson.id}">Ćwiczenia →</a>
+      </div>
+      <section class="block theory-main">
+        <div class="block-head">
+          <h1>Od zera</h1>
+          <button type="button" class="speak voice" data-audio="explain">Posłuchaj</button>
+        </div>
+        <p class="voice-note" data-voice-note hidden></p>
+        <div class="prose">${lesson.explainHtml || ""}</div>
+      </section>
+      ${examples}
+      <div class="actions theory-go">
+        <a class="btn" href="#/lekcja/${lesson.id}">Przejdź do ćwiczeń</a>
+      </div>
+    </div>`;
+  }
+
   function render(scroll, keepAudio) {
     const stillPlaying = !!(keepAudio && player.currentSrc && !player.paused);
     if (!stillPlaying) stopAudio();
     clearTimeout(advanceTimer);
-    const match = (location.hash || "#/").match(/^#\/lekcja\/(\d+)$/);
+    const match = (location.hash || "#/").match(ROUTE);
     const lesson = match ? lessonById(Number(match[1])) : null;
     if (match && !lesson) {
       app.innerHTML = `<div class="wrap"><h1>Nie ma takiej lekcji</h1><p><a href="#/">Wróć do spisu</a></p></div>`;
       document.title = "Brak lekcji · Szesnaście punktów";
+    } else if (lesson && match[2]) {
+      app.innerHTML = theoryHtml(lesson);
+      document.title = "Lekcja " + lesson.id + ". " + lesson.title + " od zera · Szesnaście punktów";
     } else if (lesson) {
       app.innerHTML = lessonHtml(lesson);
       document.title = "Lekcja " + lesson.id + ". " + lesson.title + " · Szesnaście punktów";
@@ -272,7 +308,8 @@
       document.title = "Szesnaście punktów · matematyka na egzamin eksternistyczny";
     }
     if (stillPlaying) {
-      const button = app.querySelector("[data-audio]");
+      const button = app.querySelector('[data-audio="' + speakingKind + '"]');
+      if (!button) stopAudio();
       if (button) {
         speakingButton = button;
         button.textContent = "Stop";
@@ -298,7 +335,7 @@
   }
 
   function currentLesson() {
-    const match = (location.hash || "").match(/^#\/lekcja\/(\d+)$/);
+    const match = (location.hash || "").match(ROUTE);
     return match ? lessonById(Number(match[1])) : null;
   }
 
