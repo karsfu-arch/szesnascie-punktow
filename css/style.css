@@ -1215,7 +1215,8 @@ figcaption {
 .pl-ans .pl-t { font-weight: 700; }
 .paper-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.6rem; }
 .paper-pair p { margin: 0; }
-.paper-bad .pl-t { text-decoration: line-through; text-decoration-color: var(--wrong); text-decoration-thickness: 2px; }
+.paper-bad { border: 2px solid var(--wrong); }
+.paper-bad .pl-t { color: var(--wrong); }
 
 @media (max-width: 480px) {
   .top {
