@@ -40,7 +40,7 @@
       <text x="22" y="278">C</text>
       <text x="292" y="142">D</text>
       <text x="368" y="278">E</text>
-      <text x="168" y="128">BD ∥ CE</text>
+      <text x="168" y="128">BD || CE</text>
     </svg>
   </figure>`;
 
@@ -71,7 +71,7 @@
       <text x="234" y="156">S</text>
       <text x="314" y="310">B</text>
       <text x="86" y="310">D</text>
-      <text x="318" y="180">AC ∥ BD</text>
+      <text x="318" y="180">AC || BD</text>
     </svg>
   </figure>`;
 
@@ -452,7 +452,7 @@
       choice("a", "3", true),
       choice("d", "27", false)
     ], "|BD| przez |CE| równa się |AB| przez |AC|, czyli |BD| przez 9 to 2 przez 6, więc |BD| = 3. Bierzesz odcinki od A, nie kawałek BC.", tales),
-    card("c5", "Gdy proste krzyżują się między równoległymi, proporcja jest ta sama.", "AC ∥ BD, proste przecinają się w S. |SA| = 4, |SB| = 6, |BD| = 9. Ile wynosi |AC|?", [
+    card("c5", "Gdy proste krzyżują się między równoległymi, proporcja jest ta sama.", "AC || BD, proste przecinają się w S. |SA| = 4, |SB| = 6, |BD| = 9. Ile wynosi |AC|?", [
       choice("b", "13,5", false),
       choice("a", "6", true),
       choice("c", "3", false),
@@ -665,6 +665,109 @@
       if (!pair) return;
       step.how = pair[0];
       step.demo = pair[1];
+    });
+  });
+
+  /* typ zadania i liczby z karty: do wyjaśnienia po złej odpowiedzi i do podobnych przykładów */
+  const skills = {
+    "1:c1": ["abs-val", { v: -5 }],
+    "1:q-q4": ["abs-cmp", { a: -9, b: 4 }],
+    "1:c2": ["pow-eval", { b: 2, e: 5 }],
+    "1:c3": ["pow-ops", { b: 5, up: [3, 2], down: [] }],
+    "1:c4": ["pow-ops", { b: 3, up: [5], down: [2] }],
+    "1:q-q1": ["pow-ops", { b: 2, up: [4, 3], down: [5] }],
+    "1:c5": ["pow-pow", { b: 5, m: 2, k: 3 }],
+    "1:c6": ["sqrt", { k: 4, r: 3 }],
+    "1:q-q2": ["sqrt", { k: 3, r: 5 }],
+    "1:c10": ["root-pow", { a: 7, m: 1 }],
+    "1:c11": ["rebase", { b: 3, k: 2, e: 3 }],
+    "1:c12": ["mix", { b: 3, k: 2, e: 2, r1: 1, r2: 3 }],
+    "1:c7": ["abs-eq", { a: -2, b: 5 }],
+    "1:q-q3": ["abs-eq", { a: 1, b: 4 }],
+    "1:c8": ["log-def", { b: 2, e: 5 }],
+    "1:q-q5": ["log-def", { b: 2, e: 4 }],
+    "1:q-q6": ["log-rw", { b: 3, e: 2 }],
+    "1:c13": ["log-sum", { b: 2, x: 4, y: 8 }],
+    "1:c14": ["log-ksum", { b: 5, k: 3, x: 2, y: 3 }],
+    "1:c9": ["abs-eq", { a: 4, b: 5 }],
+    "7:q-q1": ["prob", { n: 4, ask: "omega" }],
+    "7:q-q2": ["prob", { n: 4, ask: "sum", s: 5 }],
+    "7:q-q3": ["prob", { n: 4, ask: "equal" }],
+    "7:again-1-q1": ["pow-ops", { b: 2, up: [4, 3], down: [5] }],
+    "7:w1": ["prob", { n: 3, ask: "div", d: 6 }],
+    "4:c1": ["lin-eval", { a: 3, b: -1, x: 2, f: "f" }],
+    "4:q-q1": ["lin-pt", { a: 2, b: -6, x: 5, y: 4, f: "g" }],
+    "4:c2": ["lin-zero", { a: 2, b: -8, f: "f" }],
+    "4:q-q2": ["lin-zero", { a: 2, b: -6, f: "g" }],
+    "4:q-q3": ["graph", { xs: [-2, 0, 1, 4], ys: [-1, 0, 2, 2], ask: "max" }],
+    "4:q-q4": ["graph", { xs: [-2, 0, 1, 4], ys: [-1, 0, 2, 2], ask: "neg" }],
+    "4:c3": ["lin-par", { s: -1, p: 1, c: 4 }],
+    "4:q-q5": ["lin-par", { s: 1, p: 2, c: -5 }],
+    "4:again-1-q5": ["log-def", { b: 2, e: 4 }],
+    "4:c4": ["exp-solve", { s: 6, q: 3, n: 2, u: "rok" }],
+    "4:q-q6": ["exp-solve", { s: 4, q: 3, n: 2, u: "godz" }],
+    "4:c6": ["exp-eval", { b: 3, c: 4, d: 2, add: 10, t: 0 }],
+    "4:c5": ["refl-pt", { x: 4, y: -1 }],
+    "4:q-q7": ["refl-circ", { px: -3, py: 4, cx: 0, cy: 2, r: 6 }],
+    "4:c7": ["circ-read", { a: 2, b: -3, r: 4 }],
+    "4:c8": ["circ-refl", { a: 2, b: -3, r: 4 }],
+    "2:c1": ["sm", { kind: "sum", p: 1, q: 5 }],
+    "2:q-q1": ["sm", { kind: "root", a: 2, r: 5 }],
+    "2:c2": ["sm", { kind: "diff", p: 2, q: 1 }],
+    "2:q-q3": ["sm", { kind: "diff", p: 1, q: 3 }],
+    "2:c3": ["sm", { kind: "dsq", p: 3, q: 2 }],
+    "2:q-q2": ["sm", { kind: "dsq", p: 5, q: 1 }],
+    "2:q-q4": ["sm-tf", { i: 0 }],
+    "2:c4": ["pow-ops", { b: 3, up: [5, 2], down: [4] }],
+    "3:c1": ["pz", { fs: [[1, -3], [1, 5]] }],
+    "3:q-q1": ["pz", { fs: [[1, -2], [1, 7]] }],
+    "3:q-q2": ["pz", { fs: [[1, 0], [1, -1], [1, 1]] }],
+    "3:c3": ["pz", { fs: [[1, 0], [1, -3], [2, 1]] }],
+    "3:c2": ["quad", { a: 1, b: 2, c: 5 }],
+    "3:q-q3": ["quad", { a: 1, b: -5, c: 6 }],
+    "3:q-q4": ["quad", { a: 1, b: 4, c: 4 }],
+    "3:c4": ["quad", { a: 2, b: 5, c: -3 }],
+    "3:again-2-q2": ["sm", { kind: "dsq", p: 5, q: 1 }],
+    "3:w1": ["quad", { a: 1, b: -1, c: -6 }],
+    "6:c1": ["sys-add", { x: 5, y: 2 }],
+    "6:q-q2": ["sys-add", { x: 5, y: 4 }],
+    "6:c2": ["sys-build", { A: "notes", k1: 3, B: "dlugopis", k2: 1, T: 20, d: 5, more: "B" }],
+    "6:q-q1": ["sys-build", { A: "dlugopis", k1: 2, B: "zeszyt", k2: 1, T: 14, d: 2, more: "B" }],
+    "6:q-q3": ["units", { kind: "concept", H: 2, C: 50, T: 10 }],
+    "6:again-3-q1": ["pz", { fs: [[1, -2], [1, 7]] }],
+    "6:w1": ["sys-build", { A: "notes", k1: 3, B: "dlugopis", k2: 2, T: 22, d: 4, more: "A" }],
+    "5:c1": ["rec", { a1: 5, d: 3, k: 3 }],
+    "5:q-q1": ["rec", { a1: 6, d: -2, k: 4 }],
+    "5:c3": ["rec-n", { a1: 2, m: 2, c: 0, k: 3 }],
+    "5:c2": ["geo", { lo: 2, q: 3, i: 2 }],
+    "5:q-q2": ["geo", { lo: 3, q: 2, i: 2 }],
+    "5:q-q3": ["inst", { S: 900, n: 6, r: -10, what: "Słuchawki" }],
+    "5:again-1-q1": ["pow-ops", { b: 2, up: [4, 3], down: [5] }],
+    "5:w1": ["inst", { S: 1200, n: 8, r: -10, what: "Rower" }],
+    "8:c1": ["tales", { v: "arm", ab: 2, ac: 6, ad: 5 }],
+    "8:q-q1": ["tales", { v: "arm", ab: 3, ac: 9, ad: 4 }],
+    "8:c4": ["tales", { v: "par", ab: 2, ac: 6, ce: 9 }],
+    "8:c5": ["tales", { v: "x", sa: 4, sb: 6, bd: 9 }],
+    "8:c2": ["tri", { a: 6, b: 8, c: 10 }],
+    "8:q-q2": ["tri", { a: 5, b: 5, c: 6 }],
+    "8:c3": ["tri", { a: 4, b: 5, c: 7 }],
+    "8:q-q3": ["tri", { a: 5, b: 6, c: 10 }],
+    "8:again-8-q1": ["tales", { v: "arm", ab: 3, ac: 9, ad: 4 }],
+    "8:w1": ["tri", { a: 5, b: 6, c: 10 }],
+    "9:c1": ["vol", { V: 3, kn: 2, kd: 1, solid: "bryla" }],
+    "9:q-q1": ["vol", { V: 5, kn: 2, kd: 1, solid: "ostroslup" }],
+    "9:q-q2": ["vol", { V: 54, kn: 1, kd: 3, solid: "walec" }],
+    "9:c2": ["pyr", { w: "edge" }],
+    "9:q-q3": ["pyr", { w: "face" }],
+    "9:q-q4": ["pyr", { w: "apex" }],
+    "9:c4": ["pyr", { w: "faceEdge" }],
+    "9:c3": ["pow-eval", { b: 2, e: 3 }]
+  };
+
+  window.LESSONS.forEach(function (lesson) {
+    (lesson.steps || []).forEach(function (step) {
+      const s = skills[lesson.id + ":" + step.id];
+      if (s) step.skill = { type: s[0], p: s[1] };
     });
   });
 })();

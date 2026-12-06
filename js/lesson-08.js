@@ -37,7 +37,7 @@ window.LESSONS.push({
         <text x="22" y="278">C</text>
         <text x="292" y="142">D</text>
         <text x="368" y="278">E</text>
-        <text x="168" y="128">BD ∥ CE</text>
+        <text x="168" y="128">BD || CE</text>
       </svg>
       <figcaption>B jest między A i C. D jest między A i E. Równoległe są BD i CE, nie boki idące od A.</figcaption>
     </figure>

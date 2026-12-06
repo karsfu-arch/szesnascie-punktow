@@ -109,12 +109,93 @@
   }
 
   function runState(id) {
-    if (!run[id]) run[id] = { i: 0, pick: {}, shown: {}, draft: {}, boxHint: {} };
+    if (!run[id]) run[id] = { i: 0, pick: {}, shown: {}, draft: {}, boxHint: {}, practice: {} };
     const state = run[id];
     state.shown = state.shown || {};
     state.draft = state.draft || {};
     state.boxHint = state.boxHint || {};
+    state.practice = state.practice || {};
     return state;
+  }
+
+  /* ---------- pomocnik: wyjaśnienie i podobne przykłady ---------- */
+  const coach = window.COACH || null;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function hasCoach(item) {
+    return !!(coach && item && item.skill && coach.has(item.skill.type));
+  }
+
+  function smoothTo(el, block) {
+    if (!el || !el.scrollIntoView) return;
+    try {
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: block || "start" });
+    } catch (err) {
+      el.scrollIntoView();
+    }
+  }
+
+  function ensurePractice(item, state) {
+    if (!hasCoach(item) || state.practice[item.id]) return;
+    const prob = coach.practice(item.skill.type);
+    if (prob) state.practice[item.id] = { prob: prob, picked: null, count: 1, good: 0, done: 0 };
+  }
+
+  function coachHtml(item, pickedHtml) {
+    const fix = item.fix ? `<p class="fix no" role="status">${escapeHtml(item.fix)}</p>` : "";
+    if (!hasCoach(item)) return fix;
+    return `${fix}
+      <section class="coach-panel" data-coach-panel aria-label="Wyjaśnienie krok po kroku">
+        <h3 class="coach-title">Wyjaśnienie krok po kroku</h3>
+        ${pickedHtml ? `<p class="coach-picked">Twoja odpowiedź: <span>${pickedHtml}</span>. Zobacz, jak dojść do wyniku.</p>` : ""}
+        ${coach.render(item.skill)}
+        <p class="coach-next">Wróć wyżej i wybierz poprawną odpowiedź. Niżej przećwiczysz ten sam typ zadania na nowych liczbach.</p>
+      </section>`;
+  }
+
+  function practiceHtml(item, state) {
+    if (!hasCoach(item)) return "";
+    const pr = state.practice[item.id];
+    if (!pr || !pr.prob) return "";
+    const prob = pr.prob;
+    const picked = pr.picked ? prob.choices.find((c) => c.id === pr.picked) : null;
+    const buttons = prob.choices
+      .map((c) => {
+        const cls = ["choice"];
+        if (picked && c.correct) cls.push("is-correct");
+        if (picked && !c.correct && c.id === picked.id) cls.push("is-wrong");
+        return `<button type="button" class="${cls.join(" ")}" data-pchoice="${c.id}"${picked ? " disabled" : ""}>${c.html}</button>`;
+      })
+      .join("");
+    let fb = "";
+    if (picked && picked.correct) {
+      fb = `<p class="fix ok" role="status">Dobrze! Ten typ już Ci wychodzi.</p>
+        <details class="coach-more"><summary>Pokaż całe rozwiązanie</summary>${coach.render(prob.skill)}</details>`;
+    } else if (picked) {
+      fb = `<p class="fix no" role="status">${picked.why || "To nie ta odpowiedź."}</p>
+        <section class="coach-panel coach-panel--practice" data-ppanel aria-label="Rozwiązanie podobnego przykładu">
+          <h3 class="coach-title">Rozwiązanie tego przykładu</h3>
+          ${coach.render(prob.skill)}
+        </section>`;
+    }
+    const actions = picked
+      ? `<div class="practice-actions">
+          <button type="button" class="btn" data-pnext>Kolejny podobny</button>
+          <button type="button" class="btn btn-ghost" data-pback>Wróć do zadania</button>
+        </div>`
+      : "";
+    const prompt = /^\s*</.test(prob.prompt) ? prob.prompt : `<p>${prob.prompt}</p>`;
+    return `<section class="practice" data-practice aria-label="Podobny przykład">
+      <div class="practice-head">
+        <h3>Podobny przykład ${pr.count}</h3>
+        ${pr.done ? `<span class="practice-score">dobrze: ${pr.good} z ${pr.done}</span>` : ""}
+      </div>
+      ${prob.fig ? `<figure class="practice-fig">${prob.fig}</figure>` : ""}
+      <div class="q-prompt">${prompt}</div>
+      <div class="choices">${buttons}</div>
+      ${fb}
+      ${actions}
+    </section>`;
   }
 
   function canon(value) {
@@ -182,11 +263,14 @@
       .join("");
   }
 
-  function afterHtml(item) {
+  function afterHtml(item, practiceButton) {
     return `<div class="after">
       <p class="how">${escapeHtml(item.how || "")}</p>
       <p class="demo">${escapeHtml(item.demo || "")}</p>
-      <button type="button" class="btn" data-next>Dalej</button>
+      <div class="after-actions">
+        <button type="button" class="btn" data-next>Dalej</button>
+        ${practiceButton ? `<button type="button" class="btn btn-ghost" data-popen>Podobny przykład</button>` : ""}
+      </div>
     </div>`;
   }
 
@@ -211,7 +295,8 @@
         ${fields}
         ${shown ? "" : `<button type="submit" class="btn">Sprawdź</button>`}
       </form>
-      ${shown ? afterHtml(item) : ""}
+      ${shown ? afterHtml(item, hasCoach(item) && !state.practice[item.id]) : Object.keys(hints).length ? coachHtml(item, "") : ""}
+      ${practiceHtml(item, state)}
     </article>`;
   }
 
@@ -220,8 +305,8 @@
     if (item.kind === "write") return writeHtml(item, state);
     const selected = (item.choices || []).find((choice) => choice.id === state.pick[item.id]) || null;
     let feedback = "";
-    if (selected && selected.correct) feedback = afterHtml(item);
-    else if (selected) feedback = `<p class="fix no" role="status">${escapeHtml(item.fix || "")}</p>`;
+    if (selected && selected.correct) feedback = afterHtml(item, hasCoach(item) && !state.practice[item.id]) + practiceHtml(item, state);
+    else if (selected) feedback = coachHtml(item, selected.html) + practiceHtml(item, state);
     const task = String(item.prompt || "").indexOf("<") === -1 ? `<p>${escapeHtml(item.prompt || "")}</p>` : item.prompt;
     return `<article class="step-card" data-step="${item.id}">
       <p class="say">${escapeHtml(item.say || "")}</p>
@@ -361,6 +446,47 @@
       return;
     }
 
+    const practiceTarget = event.target.closest("[data-pchoice], [data-pnext], [data-popen], [data-pback]");
+    if (practiceTarget) {
+      const lesson = currentLesson();
+      if (!lesson) return;
+      const state = runState(lesson.id);
+      const item = pathOf(lesson)[state.i];
+      if (!item || !hasCoach(item)) return;
+      if (practiceTarget.hasAttribute("data-pback")) {
+        smoothTo(app.querySelector(".step-card"), "start");
+        return;
+      }
+      if (practiceTarget.hasAttribute("data-popen")) {
+        ensurePractice(item, state);
+        rerenderKeepingPlace();
+        smoothTo(app.querySelector("[data-practice]"), "start");
+        return;
+      }
+      const pr = state.practice[item.id];
+      if (!pr) return;
+      if (practiceTarget.hasAttribute("data-pnext")) {
+        const prob = coach.practice(item.skill.type);
+        if (!prob) return;
+        pr.prob = prob;
+        pr.picked = null;
+        pr.count += 1;
+        rerenderKeepingPlace();
+        smoothTo(app.querySelector("[data-practice]"), "start");
+        return;
+      }
+      if (pr.picked) return;
+      const pc = pr.prob.choices.find((c) => c.id === practiceTarget.getAttribute("data-pchoice"));
+      if (!pc) return;
+      pr.picked = pc.id;
+      pr.done += 1;
+      if (pc.correct) pr.good += 1;
+      rerenderKeepingPlace();
+      if (pc.correct) smoothTo(app.querySelector("[data-practice] .fix"), "center");
+      else smoothTo(app.querySelector("[data-ppanel]"), "start");
+      return;
+    }
+
     const choiceButton = event.target.closest("[data-choice]");
     if (choiceButton) {
       const lesson = currentLesson();
@@ -380,9 +506,11 @@
         if (after && after.scrollIntoView) after.scrollIntoView({ block: "nearest" });
         return;
       }
+      ensurePractice(item, state);
       rerenderKeepingPlace();
-      const note = document.querySelector(".fix");
-      if (note && note.scrollIntoView) note.scrollIntoView({ block: "nearest" });
+      const panel = document.querySelector("[data-coach-panel]");
+      if (panel) smoothTo(panel, "start");
+      else smoothTo(document.querySelector(".fix"), "nearest");
       return;
     }
 
@@ -437,8 +565,15 @@
     if (!Object.keys(hints).length) {
       state.shown[item.id] = true;
       state.locked = true;
+    } else {
+      ensurePractice(item, state);
     }
     rerenderKeepingPlace();
+    const panel = Object.keys(hints).length ? document.querySelector("[data-coach-panel]") : null;
+    if (panel) {
+      smoothTo(panel, "start");
+      return;
+    }
     const focus = document.querySelector(".blank input.is-wrong") || document.querySelector(".after");
     if (focus && focus.scrollIntoView) focus.scrollIntoView({ block: "nearest" });
     if (focus && focus.focus) focus.focus();

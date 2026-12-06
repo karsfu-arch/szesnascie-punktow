@@ -1020,6 +1020,129 @@ figcaption {
   .block, .lesson-link, .steps li { box-shadow: none; }
 }
 
+/* ---------- pomocnik po złej odpowiedzi ---------- */
+.coach-panel {
+  margin-top: 1rem;
+  padding: 1rem 0.95rem 1.1rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  border: 1px solid #c9d8ec;
+  scroll-margin-top: 5.5rem;
+}
+.coach-title { font-size: 1.3rem; margin: 0 0 0.45rem; }
+.coach-picked { margin: 0 0 0.6rem; color: var(--wrong); font-weight: 650; }
+.coach-picked span { font-weight: 800; }
+.coach-figure { margin: 0.4rem 0 0.9rem; }
+.coach-figure .figure,
+.practice-fig .figure { background: #fff; border: 1px solid var(--line); }
+.coach-figure figcaption { font-size: 0.92rem; }
+.coach-steps { margin: 0; padding-left: 1.35rem; }
+.coach-steps li { margin: 0.6rem 0; line-height: 1.5; font-size: 1.03rem; }
+.coach-steps li::marker { font-weight: 800; color: var(--accent); }
+.coach-result {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: #fff;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  font-size: 1.12rem;
+}
+.coach-tip {
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.9rem;
+  background: var(--paper);
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+}
+.coach-next { margin: 0.9rem 0 0; color: var(--muted); font-weight: 600; }
+.coach-panel--practice { background: var(--wrong-soft); border-color: #f3c3d0; }
+.coach-more { margin-top: 0.7rem; }
+.practice {
+  margin-top: 1.2rem;
+  padding: 1rem 0.95rem 1.1rem;
+  border: 2px dashed var(--accent);
+  border-radius: 18px;
+  background: #fff;
+  scroll-margin-top: 5.5rem;
+}
+.practice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.practice-head h3 { font-size: 1.25rem; margin: 0; }
+.practice-score { color: var(--muted); font-weight: 650; font-size: 0.95rem; }
+.practice .choice { font-size: 1.08rem; min-height: 3.5rem; padding: 0.75rem 0.9rem; }
+.practice-actions,
+.after-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+.practice-fig { margin: 0.3rem 0 0.6rem; }
+.choice:disabled { cursor: default; }
+
+/* rysunki pomocnika */
+.coach-fig text { font-family: var(--sans); font-size: 16px; fill: var(--ink); }
+.coach-fig text.s { font-size: 14px; }
+.coach-fig text.xs { font-size: 12px; }
+.coach-fig text.lg { font-size: 24px; }
+.coach-fig text.b { font-weight: 700; }
+.coach-fig text.m { fill: var(--muted); }
+.coach-fig text.a { fill: var(--accent); }
+.coach-fig text.r { fill: var(--wrong); }
+.coach-fig text.w { fill: #fff; }
+.coach-fig .ax { stroke: #6b7484; stroke-width: 1.6; }
+.coach-fig .ax0 { stroke: var(--ink); stroke-width: 2.2; }
+.coach-fig .tk { stroke: #6b7484; stroke-width: 1.3; }
+.coach-fig .grid { stroke: #e2e7ef; stroke-width: 1; }
+.coach-fig .ln { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.coach-fig .ln2 { stroke: var(--wrong); stroke-width: 3.4; fill: none; stroke-linecap: round; }
+.coach-fig .ln3 { stroke: #9aa4b4; stroke-width: 2.6; fill: none; }
+.coach-fig .edge2 { stroke: var(--ink); stroke-width: 2; fill: none; }
+.coach-fig .edge3 { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.coach-fig .hid,
+.coach-fig .hid2 { stroke: #8a93a3; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+.coach-fig .dash { stroke: #8a93a3; stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; }
+.coach-fig .dash2 { stroke: var(--wrong); stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; }
+.coach-fig .hop { stroke: var(--accent); stroke-width: 2.4; fill: none; }
+.coach-fig .hop2 { stroke: var(--wrong); stroke-width: 2.4; fill: none; }
+.coach-fig .arr { stroke: var(--accent); stroke-width: 2.2; }
+.coach-fig .ah { fill: var(--accent); }
+.coach-fig .ahw { fill: #fff; }
+.coach-fig .brace,
+.coach-fig .brk { stroke: #6b7484; stroke-width: 1.6; fill: none; }
+.coach-fig .x { stroke: var(--wrong); stroke-width: 3; stroke-linecap: round; }
+.coach-fig .pt { fill: var(--accent); }
+.coach-fig .pt2 { fill: var(--wrong); }
+.coach-fig .pt3 { fill: #8a93a3; }
+.coach-fig .open { fill: #fff; stroke: var(--wrong); stroke-width: 2.4; }
+.coach-fig .neg { stroke: var(--wrong); stroke-width: 6; }
+.coach-fig .band { fill: var(--accent-soft); }
+.coach-fig .box { fill: #fff; stroke: var(--accent); stroke-width: 1.8; }
+.coach-fig .box-hl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.2; }
+.coach-fig .box-x { fill: var(--wrong-soft); stroke: var(--wrong); stroke-width: 2; }
+.coach-fig .head { fill: var(--sand); stroke: #b9c3d2; stroke-width: 1; }
+.coach-fig .cell { fill: #fff; stroke: #c5ceda; stroke-width: 1; }
+.coach-fig .cell-hl { fill: #fde2ea; stroke: var(--wrong); stroke-width: 1.4; }
+.coach-fig .cell-sq { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.coach-fig .cell-mid { fill: #fff6d9; stroke: #c29a1a; stroke-width: 1.4; }
+.coach-fig .bar { fill: #c7d5ea; }
+.coach-fig .bar-hl { fill: var(--accent); }
+.coach-fig .bar-r { fill: var(--wrong); }
+.coach-fig .angle { fill: rgba(18, 49, 92, 0.18); stroke: var(--accent); stroke-width: 1.6; }
+.coach-fig .angle-r { fill: rgba(159, 18, 57, 0.24); stroke: var(--wrong); stroke-width: 2; }
+.coach-fig .tri { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; }
+.coach-fig .base { fill: #eef2f8; }
+.coach-fig .fill-soft { fill: var(--accent-soft); }
+.coach-fig .tagbg { fill: #fff; fill-opacity: 0.94; stroke: #d5dce6; stroke-width: 1; }
+.coach-fig .cube-ln { stroke: #5d7cab; stroke-width: 1; }
+.coach-fig .cb-front { fill: #dfe8f5; stroke: var(--accent); stroke-width: 1.8; }
+.coach-fig .cb-top { fill: #eef3fa; stroke: var(--accent); stroke-width: 1.8; }
+.coach-fig .cb-side { fill: #c9d7ec; stroke: var(--accent); stroke-width: 1.8; }
+.coach-fig .cbh-front { fill: #f6c9d5; stroke: var(--wrong); stroke-width: 1.8; }
+.coach-fig .cbh-top { fill: #fbe1e8; stroke: var(--wrong); stroke-width: 1.8; }
+.coach-fig .cbh-side { fill: #eeb3c3; stroke: var(--wrong); stroke-width: 1.8; }
+
 @media (max-width: 480px) {
   .top {
     gap: 0.6rem;
@@ -1050,6 +1173,11 @@ figcaption {
   .speak { flex: 0 0 auto; }
   .table-wrap { max-width: 100%; }
   .step-card { overflow-wrap: break-word; }
+  .step-card { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .coach-panel,
+  .practice { padding-left: 0.65rem; padding-right: 0.65rem; }
+  .coach-steps { padding-left: 1.15rem; }
+  .coach-steps li { font-size: 1rem; }
   .pairs th,
   .pairs td {
     padding: 0.3rem 0.2rem;
