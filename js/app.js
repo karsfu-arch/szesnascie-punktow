@@ -248,7 +248,7 @@
         <div class="actions">${start}</div>
       </section>
       <nav class="course-list" aria-label="Kolejność lekcji">${rows}</nav>
-      ${coach && coach.guideHtml ? `<p class="guide-link"><a href="#/poradnik">Poradnik: kalkulator i karta wzorów</a></p>` : ""}
+      ${coach && coach.guideHtml ? `<p class="guide-link"><a href="#/poradnik">Poradnik: kartka, karta wzorów i kalkulator</a></p>` : ""}
     </div>`;
   }
 
@@ -272,7 +272,7 @@
         <button type="button" class="btn" data-next>Dalej</button>
         ${practiceButton ? `<button type="button" class="btn btn-ghost" data-popen>Podobny przykład</button>` : ""}
       </div>
-      ${hasCoach(item) && coach.renderAids ? `<details class="aids-more"><summary>Jak to zrobić z kartą wzorów i kalkulatorem</summary>${coach.renderAids(item.skill)}</details>` : ""}
+      ${hasCoach(item) && coach.renderAids ? `<details class="aids-more"><summary>Jak to rozpisać na kartce, z kartą wzorów i kalkulatorem</summary>${coach.renderAids(item.skill)}</details>` : ""}
     </div>`;
   }
 
@@ -386,7 +386,7 @@
       document.title = "Brak lekcji · Szesnaście punktów";
     } else if (location.hash === "#/poradnik" && coach && coach.guideHtml) {
       app.innerHTML = coach.guideHtml();
-      document.title = "Kalkulator i karta wzorów · Szesnaście punktów";
+      document.title = "Kartka, karta wzorów i kalkulator · Szesnaście punktów";
     } else if (lesson && match[2]) {
       app.innerHTML = theoryHtml(lesson);
       document.title = "Lekcja " + lesson.id + ". " + lesson.title + " od zera · Szesnaście punktów";

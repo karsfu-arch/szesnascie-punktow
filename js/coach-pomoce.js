@@ -525,7 +525,7 @@
     const refs = (a.refs || []).map((r) => '<div class="aid-ref"><p class="aid-where"><strong>Strona ' + r.p + "</strong>, dział „" + r.s + '”</p><p class="aid-formula">' + r.f + "</p></div>").join("");
     const card = '<section class="aid"><h4>Z kartą wzorów</h4>' + refs + (a.how ? "<p>" + a.how + "</p>" : "") + (a.miss ? '<p class="aid-miss">' + a.miss + "</p>" : "") + "</section>";
     const calc = '<section class="aid"><h4>Na kalkulatorze</h4>' + (a.lines && a.lines.length ? '<ol class="key-lines">' + a.lines.map(lineHtml).join("") + "</ol>" : "<p>" + (a.noCalc || "Nie jest potrzebny.") + "</p>") + (a.note ? "<p>" + a.note + "</p>" : "") + "</section>";
-    return '<div class="aids">' + card + calc + '<p class="aid-more"><a href="#/poradnik">Cały poradnik: kalkulator i karta wzorów</a></p></div>';
+    return '<div class="aids">' + card + calc + '<p class="aid-more"><a href="#/poradnik">Cały poradnik: kartka, karta wzorów i kalkulator</a></p></div>';
   };
 
   /* ---------- strona z poradnikiem ---------- */
@@ -546,7 +546,8 @@
     ["22", "Prawdopodobieństwo", "P(A) = |A| / |Ω|, liczba wszystkich par"],
   ];
   C.guideHtml = () =>
-    '<div class="wrap guide"><p class="back"><a href="#/">← Spis lekcji</a></p><h1>Kalkulator i karta wzorów</h1>' +
+    '<div class="wrap guide"><p class="back"><a href="#/">← Spis lekcji</a></p><h1>Kartka, karta wzorów i kalkulator</h1>' +
+    (C.paperGuideHtml ? C.paperGuideHtml() : "") +
     '<section class="block"><h2>Jaki kalkulator</h2>' +
     "<p>Na egzaminie wolno mieć kalkulator prosty. CKE opisuje go tak: dodaje, odejmuje, mnoży i dzieli, a oprócz tego może liczyć procenty i pierwiastki kwadratowe. Przynosisz go sam. Weź taki z klawiszem √.</p>" +
     "<h3>Sprawdź swój kalkulator w domu</h3>" +

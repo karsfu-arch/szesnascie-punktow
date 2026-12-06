@@ -508,7 +508,7 @@
     notes: { one: "notes", few: "notesy", many: "notesów", gen: "notesu", l: "n" },
     dlugopis: { one: "długopis", few: "długopisy", many: "długopisów", gen: "długopisu", l: "d" },
     zeszyt: { one: "zeszyt", few: "zeszyty", many: "zeszytów", gen: "zeszytu", l: "z" },
-    olowek: { one: "ołówek", few: "ołówki", many: "ołówków", gen: "ołówka", l: "o" },
+    pisak: { one: "pisak", few: "pisaki", many: "pisaków", gen: "pisaka", l: "p" },
   };
   const WORDS = ["", "jeden", "dwa", "trzy", "cztery", "pięć"];
   const form = (it, k) => H.pl(k, it.one, it.few, it.many);
@@ -902,7 +902,7 @@
         cap: "Raty maleją równo, więc pary od końców mają tę samą sumę.",
         steps,
         result: "pierwsza rata to " + n(a1) + " zł",
-        tip: p.S + " : " + N + " = " + n(p.S / N) + " zł to średnia rata, a nie pierwsza. Pierwsza jest większa, bo raty maleją. W kluczu punkt bywa już za samo zapisanie, że to ciąg arytmetyczny z r = " + n(r) + ".",
+        tip: p.S + " : " + N + " = " + n(p.S / N) + " zł to średnia rata, a nie pierwsza. Pierwsza jest większa, bo raty maleją. W kluczu do arkusza przykładowego 1 punkt był za zapisanie, że to ciąg arytmetyczny, razem z poprawnym równaniem.",
       };
     },
     gen() {
