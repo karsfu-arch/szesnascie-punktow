@@ -1143,6 +1143,57 @@ figcaption {
 .coach-fig .cbh-top { fill: #fbe1e8; stroke: var(--wrong); stroke-width: 1.8; }
 .coach-fig .cbh-side { fill: #eeb3c3; stroke: var(--wrong); stroke-width: 1.8; }
 
+/* ---------- karta wzorów i kalkulator ---------- */
+.aids { margin-top: 1.1rem; display: grid; gap: 1.1rem; }
+.aid { border-top: 1px solid #b9c8dc; padding-top: 0.9rem; min-width: 0; }
+.aid h4 { margin: 0 0 0.5rem; font-family: var(--serif); font-size: 1.18rem; font-weight: 650; }
+.aid p { margin: 0.45rem 0 0; line-height: 1.5; }
+.aid .aid-ref { margin: 0 0 0.6rem; padding: 0.65rem 0.8rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.aid .aid-where { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.aid .aid-formula { margin: 0.3rem 0 0; font-size: 1.1rem; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; }
+.aid .aid-miss { font-weight: 650; }
+.aid-more { margin: 0; }
+.key-lines { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+.key-lines li { margin: 0; }
+.key-lines p { margin: 0.35rem 0 0; font-size: 0.98rem; line-height: 1.45; }
+.keys { display: flex; flex-wrap: wrap; align-items: center; gap: 0.28rem; }
+.keys kbd {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  min-width: 2rem;
+  padding: 0.28rem 0.45rem;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8f9bad;
+  border-radius: 7px;
+}
+.keys kbd.op { background: #d9e2ef; }
+.keys .lcd {
+  margin-left: 0.3rem;
+  padding: 0.28rem 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #16301d;
+  background: #d3e2cf;
+  border-radius: 5px;
+}
+.aids-more { margin-top: 1rem; }
+.guide-link { margin: 1.4rem 0 0; font-weight: 700; }
+.guide h1 { margin-bottom: 1rem; }
+.guide h2 { margin-bottom: 0.5rem; }
+.guide h3 { margin: 1.25rem 0 0.25rem; }
+.card-map { margin: 0.8rem 0 0; }
+.card-map div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.card-map dt { display: flex; gap: 0.6rem; font-weight: 700; }
+.card-map dt span:first-child { flex: 0 0 4.8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.card-map dt span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.guide { overflow-wrap: break-word; }
+.card-map dd { margin: 0.15rem 0 0; color: var(--muted); }
+
 @media (max-width: 480px) {
   .top {
     gap: 0.6rem;
@@ -1178,6 +1229,11 @@ figcaption {
   .practice { padding-left: 0.65rem; padding-right: 0.65rem; }
   .coach-steps { padding-left: 1.15rem; }
   .coach-steps li { font-size: 1rem; }
+  .guide .block { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .card-map dt span:first-child { flex-basis: 4.1rem; }
+  .keys { gap: 0.2rem; }
+  .keys kbd { min-width: 1.6rem; padding: 0.25rem 0.32rem; font-size: 0.95rem; }
+  .keys .lcd { margin-left: 0.15rem; padding: 0.25rem 0.45rem; font-size: 1rem; }
   .pairs th,
   .pairs td {
     padding: 0.3rem 0.2rem;
